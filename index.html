@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Lady 💗</title>
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+  <text y='0.9em' font-size='90'>🤍</text>
+</svg>">
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Comic Sans MS', cursive;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: #ffd6e8;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: background 0.6s;
+    }
+
+    .container {
+        text-align: center;
+        padding: 20px;
+        max-width: 420px;
+        width: 100%;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        color: #ff4d88;
+        margin-bottom: 25px;
+        line-height: 1.2;
+    }
+
+    .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .buttons button {
+        font-size: 1.2rem;
+        padding: 14px 30px;
+        width: 80%;
+        max-width: 260px;
+        border: none;
+        border-radius: 30px;
+        background: #ff4d88;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .buttons button:active {
+        transform: scale(0.95);
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: #ff4d88;
+        transform: rotate(45deg);
+        animation: float 6s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        width: 14px;
+        height: 14px;
+        background: #ff4d88;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .heart::before {
+        top: -7px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: -7px;
+        top: 0;
+    }
+
+    @keyframes float {
+        from {
+            bottom: -20px;
+            opacity: 1;
+        }
+        to {
+            bottom: 110%;
+            opacity: 0;
+        }
+    }
+
+    /* Sad emoji */
+    .sad {
+        position: absolute;
+        font-size: 22px;
+        animation: float 6s linear infinite;
+    }
+
+    .dark {
+        background: #0f0f0f;
+        color: white;
+    }
+
+    .dark h1 {
+        color: #ffb3c6;
+    }
+
+    img {
+        width: 100%;
+        max-width: 260px;
+        margin-top: 20px;
+        border-radius: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="mainText">HOWWW AREE UH DOING MY LADY😶‍🌫️</h1>
+
+    <div class="buttons" id="firstButtons">
+        <button onclick="fine()" onmouseenter="playHover()" ontouchstart="playHover()" onclick="playClick()">Fine</button>
+        <button onclick="notGood()" onmouseenter="playHover()" ontouchstart="playHover()" onclick="playClick()">Not good</button>
+    </div>
+
+    <div id="fineResponse" class="hidden">
+        <h1>VERRYY GOOD TO KNOWW THATT😘</h1>
+        <img src="cat2.jpg">
+    </div>
+
+    <div id="sadResponse" class="hidden">
+        <h1>whattttt happeendd bbgggg wannnaa talkk aboutt it? </h1>
+        <div class="buttons">
+            <button onclick="redirect()" onmouseenter="playHover()" ontouchstart="playHover()" onclick="playClick()">YESS</button>
+            <button id="nothingBtn" onmouseenter="playHover()" ontouchstart="playHover()" onclick="playClick()">Nothing</button>
+        </div>
+    </div>
+    <audio id="hoverSound" src="hover.mp3" preload="auto"></audio>
+<audio id="clickSound" src="click.mp3" preload="auto"></audio>
+
+</div>
+
+<script>
+    let heartInterval;
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+    heartInterval = setInterval(createHeart, 350);
+
+    function hideInitialUI() {
+        document.getElementById("mainText").classList.add("hidden");
+        document.getElementById("firstButtons").classList.add("hidden");
+    }
+
+    function fine() {
+        hideInitialUI();
+        document.getElementById("fineResponse").classList.remove("hidden");
+    }
+
+    function notGood() {
+        hideInitialUI();
+
+        clearInterval(heartInterval);
+        document.querySelectorAll(".heart").forEach(h => h.remove());
+
+        document.body.classList.add("dark");
+        document.getElementById("sadResponse").classList.remove("hidden");
+
+        setInterval(() => {
+            const sad = document.createElement("div");
+            sad.className = "sad";
+            sad.innerText = "😢";
+            sad.style.left = Math.random() * 100 + "vw";
+            sad.style.animationDuration = (4 + Math.random() * 3) + "s";
+            document.body.appendChild(sad);
+            setTimeout(() => sad.remove(), 7000);
+        }, 350);
+    }
+function redirect() {
+    window.location.href = "https://www.instagram.com/direct/t/arj_un__512/";
+}
+
+    // Runaway "Nothing" button (mobile + desktop)
+    const nothingBtn = document.getElementById("nothingBtn");
+
+    function moveButton() {
+        nothingBtn.style.position = "absolute";
+        nothingBtn.style.left = Math.random() * 70 + "vw";
+        nothingBtn.style.top = Math.random() * 70 + "vh";
+    }
+
+    nothingBtn.addEventListener("mouseover", moveButton);
+    nothingBtn.addEventListener("touchstart", moveButton);
+    const hoverSound = document.getElementById("hoverSound");
+const clickSound = document.getElementById("clickSound");
+
+// Required for mobile autoplay policy
+let audioEnabled = false;
+
+function enableAudio() {
+    audioEnabled = true;
+    document.removeEventListener("touchstart", enableAudio);
+    document.removeEventListener("click", enableAudio);
+}
+
+document.addEventListener("touchstart", enableAudio, { once: true });
+document.addEventListener("click", enableAudio, { once: true });
+
+function playHover() {
+    if (!audioEnabled) return;
+    hoverSound.currentTime = 0;
+    hoverSound.play();
+}
+
+function playClick() {
+    if (!audioEnabled) return;
+    clickSound.currentTime = 0;
+    clickSound.play();
+}
+let lastHover = 0;
+function playHover() {
+    const now = Date.now();
+    if (!audioEnabled || now - lastHover < 150) return;
+    lastHover = now;
+    hoverSound.currentTime = 0;
+    hoverSound.play();
+}
+hoverSound.volume = 0.3;
+clickSound.volume = 0.5;
+
+</script>
+
+</body>
+</html>
